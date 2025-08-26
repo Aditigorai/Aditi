@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Forever, Us 💌</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="page-yes pink-horizon">
+  <audio id="music" src="assets/romantic.mp3" preload="auto" loop></audio>
+
+  <!-- soft glow layers -->
+  <div class="haze"></div>
+  <div class="soft-clouds"></div>
+
+  <!-- Love letter bubbles -->
+  <div id="bubbleContainer"></div>
+
+  <!-- Couple silhouette -->
+  <div class="couple-silhouette" aria-hidden="true"></div>
+
+  <!-- Gift box -->
+  <section class="gift-wrap">
+    <div class="gift gift-3d" id="gift">
+      <div class="lid"></div>
+      <div class="ribbon ribbon-x"></div>
+      <div class="ribbon ribbon-y"></div>
+      <div class="box"></div>
+      <span class="tap-hint">Open me 🎁</span>
+    </div>
+  </section>
+
+  <!-- Petals (CSS only) -->
+  <div class="petals-layer" id="petals"></div>
+
+  <!-- Polaroids -->
+  <div id="polaroids" class="polaroids hidden">
+    <figure class="polaroid"><img src="img/candy.jpg" alt=""><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="photos/photo2.jpg" alt=""><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="photos/photo3.jpg" alt=""><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="photos/photo4.jpg" alt=""><figcaption></figcaption></figure>
+  </div>
+
+  <!-- Neon sign -->
+  <div id="neon" class="neon hidden"></div>
+
+  <!-- Star initials -->
+  <div class="stars-initials" id="starsInitials"></div>
+
+  <script>
+    const you = localStorage.getItem('yourName') || 'Me';
+    const partner = localStorage.getItem('partnerName') || 'My Love';
+
+    // Auto play music (gracefully ignore if blocked)
+    const music = document.getElementById('music');
+    setTimeout(()=> music.play().catch(()=>{}), 400);
+
+    /* Love letter bubbles (sway + rise) */
+    const lines = [
+      `Dear ${partner},`,
+      "From our first hello, my heart found its rhythm.",
+      "Your smile is my sunrise; your laugh is my favorite song.",
+      "With you, ordinary days glow like constellations.",
+      "Let’s write every tomorrow together.",
+      `Forever yours, ${you} ❤️`
+    ];
+    const bubbleContainer = document.getElementById('bubbleContainer');
+    function makeBubble(text){
+      const b = document.createElement('div');
+      b.className = 'bubble-heart sway';
+      b.innerHTML = `<span>${text}</span>`;
+      b.style.left = (10 + Math.random()*75) + 'vw';
+      b.style.animationDuration = (7 + Math.random()*3) + 's';
+      bubbleContainer.appendChild(b);
+      setTimeout(()=>b.remove(), 12000);
+    }
+    let i=0; (function feed(){
+      if(i<lines.length){ makeBubble(lines[i++]); setTimeout(feed, 1700); }
+    })();
+
+    /* Gift → petals + polaroids + neon + initials */
+    const gift = document.getElementById('gift');
+    const petalsLayer = document.getElementById('petals');
+    const polaroids = document.getElementById('polaroids');
+    const neon = document.getElementById('neon');
+    const starsInitials = document.getElementById('starsInitials');
+
+    function releasePetals(){
+      for(let i=0;i<60;i++){
+        const p=document.createElement('span');
+        p.className='petal';
+        p.style.left=Math.random()*100+'vw';
+        p.style.animationDuration = (4+Math.random()*3)+'s';
+        p.style.animationDelay = (Math.random()*1.2)+'s';
+        petalsLayer.appendChild(p);
+        setTimeout(()=>p.remove(), 7000);
+      }
+    }
+
+    function showPolaroids(){
+      polaroids.classList.remove('hidden');
+      // small captions with names
+      polaroids.querySelectorAll('figure').forEach((f,idx)=>{
+        const cap = f.querySelector('figcaption');
+        cap.textContent = [ `${you} & ${partner}`, "Our giggles", "Little adventures", "Always us" ][idx%4];
+      });
+    }
+
+    function showNeon(){
+      neon.textContent = `I Love You, ${partner}`;
+      neon.classList.remove('hidden');
+    }
+
+    function drawInitials(){
+      // build initials with star spans (CSS twinkle)
+      const init = `${(you[0]||'Y').toUpperCase()} ♥ ${(partner[0]||'P').toUpperCase()}`;
+      starsInitials.textContent = '';
+      init.split('').forEach(ch=>{
+        const c = document.createElement('span');
+        c.textContent = ch;
+        c.className = 'initial-char';
+        starsInitials.appendChild(c);
+      });
+      starsInitials.classList.add('show');
+    }
+
+    let opened=false;
+    gift.addEventListener('click', ()=>{
+      if(opened) return; opened = true;
+      gift.classList.add('open');
+      releasePetals();
+      setTimeout(showPolaroids, 600);
+      setTimeout(showNeon, 1200);
+      setTimeout(drawInitials, 1800);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Will you be mine? ❤️</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="page-index romantic-sky">
+  <!-- layered backgrounds via CSS only -->
+  <div class="sky-gradient"></div>
+  <div class="clouds"></div>
+  <div class="twinkles"></div>
+
+  <!-- hidden star easter egg -->
+  <button class="easter-star" id="easterStar" aria-label="magic star">★</button>
+
+  <main class="center-wrap">
+    <h1 class="sparkle" id="headline">From the moment I met you… my world changed.</h1>
+
+    <!-- name personalization -->
+    <form id="nameForm" class="name-form">
+      <label>Let’s personalize this magic ✨</label>
+      <div class="name-grid">
+        <input id="yourName" placeholder="Your name (e.g., Aditi)" required />
+        <span>+</span>
+        <input id="partnerName" placeholder="BF’s name (e.g., Arjun)" required />
+      </div>
+      <button class="btn tiny" type="submit">Save Names</button>
+      <small id="saveMsg" class="muted"></small>
+    </form>
+
+    <h2 class="question pen-write" id="question">Will you be mine forever? 💕</h2>
+
+    <div class="btn-row">
+      <a href="yes.html" class="btn yes" id="yesBtn">💖 YES</a>
+      <a href="no.html" class="btn no" id="noBtn" title="Catch me 😝">💔 NO</a>
+    </div>
+  </main>
+
+  <!-- floating notes when NO runs -->
+  <div id="noteLayer" class="note-layer" aria-hidden="true"></div>
+
+  <!-- floating quotes -->
+  <div id="quoteLayer" class="quote-layer" aria-hidden="true"></div>
+
+  <!-- heart rain (from easter star) -->
+  <div id="heartRain" class="heart-rain" aria-hidden="true"></div>
+
+  <script>
+    /* Personalization */
+    const yourNameEl = document.getElementById('yourName');
+    const partnerNameEl = document.getElementById('partnerName');
+    const saveMsg = document.getElementById('saveMsg');
+    yourNameEl.value = localStorage.getItem('yourName') || '';
+    partnerNameEl.value = localStorage.getItem('partnerName') || '';
+    document.getElementById('nameForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      localStorage.setItem('yourName', yourNameEl.value.trim());
+      localStorage.setItem('partnerName', partnerNameEl.value.trim());
+      saveMsg.textContent = "Saved! Pages will use your names 💫";
+      setTimeout(()=>saveMsg.textContent='', 2000);
+    });
+
+    /* Running NO (gets faster + leaves sweet notes) */
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const noteLayer = document.getElementById('noteLayer');
+    const notes = [
+      "Don’t break my heart 🥺",
+      "Pretty please? 💞",
+      "You’re my destiny ✨",
+      "One little YES? 🌸",
+      "You’re my forever ❤️"
+    ];
+    let dodges = 0;
+    function placeRandom(el){
+      el.style.position='fixed';
+      const pad=16;
+      const w=innerWidth - el.offsetWidth - pad;
+      const h=innerHeight- el.offsetHeight- pad;
+      el.style.left = Math.max(0, Math.random()*w)+'px';
+      el.style.top  = Math.max(0, Math.random()*h)+'px';
+    }
+    noBtn.addEventListener('mouseenter', ()=>{
+      dodges++;
+      placeRandom(noBtn);
+      noBtn.style.transition = 'transform .12s';
+      noBtn.style.transform = `scale(${Math.max(.55, 1 - dodges*.05)}) rotate(${(Math.random()*24-12)}deg)`;
+      yesBtn.style.transform = `scale(${1 + Math.min(.7, dodges*.07)})`;
+      // leave a floating note
+      const n = document.createElement('span');
+      n.className='float-note';
+      n.textContent = notes[Math.floor(Math.random()*notes.length)];
+      n.style.left = (Math.random()*80+10)+'vw';
+      noteLayer.appendChild(n);
+      setTimeout(()=>n.remove(), 2200);
+    });
+
+    /* Shooting hearts (subtle) */
+    setInterval(()=>{
+      const h = document.createElement('span');
+      h.className = 'shooting-heart';
+      h.textContent = '❤';
+      h.style.left = (Math.random()*80+10)+'vw';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 2200);
+    }, 3500);
+
+    /* Rotating romantic quotes */
+    const quotes = [
+      "You feel like home.",
+      "Every love story is beautiful, but ours is my favorite.",
+      "In a world of maybes, you are my always.",
+      "You + Me = Forever.",
+      "My heart chose you."
+    ];
+    function spawnQuote(){
+      const q = document.createElement('div');
+      q.className = 'quote';
+      q.textContent = quotes[Math.floor(Math.random()*quotes.length)];
+      q.style.left = (Math.random()*70+15)+'vw';
+      q.style.top  = (Math.random()*60+20)+'vh';
+      document.getElementById('quoteLayer').appendChild(q);
+      setTimeout(()=>q.remove(), 6000);
+    }
+    setInterval(spawnQuote, 4000);
+
+    /* Hidden star → heart rain */
+    const star = document.getElementById('easterStar');
+    const heartRain = document.getElementById('heartRain');
+    star.addEventListener('click', ()=>{
+      star.classList.add('twirl');
+      for(let i=0;i<40;i++){
+        setTimeout(()=>{
+          const d = document.createElement('span');
+          d.className='rain-heart';
+          d.textContent = ['💖','💗','💞','💕'][Math.floor(Math.random()*4)];
+          d.style.left = Math.random()*100+'vw';
+          d.style.animationDuration = (.8+Math.random()*1.4)+'s';
+          heartRain.appendChild(d);
+          setTimeout(()=>d.remove(), 1800);
+        }, i*40);
+      }
+      setTimeout(()=>star.classList.remove('twirl'), 800);
+    });
+  </script>
+</body>
+</html> 

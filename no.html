@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Wait… 😭</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="page-no rain-glass">
+  <div class="rain"></div>
+
+  <div class="no-center">
+    <div class="chibi-sign">
+      <span class="chibi">（；へ：）</span>
+      <span class="sign">Say YES and I’ll stop crying…</span>
+    </div>
+    <h2>You just cracked my heart 💔</h2>
+    <p class="muted">One more chance?</p>
+    <a href="yes.html" class="btn yes heartbeat">Okay… YES 💖</a>
+  </div>
+
+  <audio src="assets/sad.mp3" autoplay loop></audio>
+
+  <script>
+    // build rain drops
+    const rain = document.querySelector('.rain');
+    for(let i=0;i<160;i++){
+      const d=document.createElement('span');
+      d.className='drop';
+      d.style.left = Math.random()*100+'vw';
+      d.style.animationDuration = (.6+Math.random()*1.1)+'s';
+      d.style.animationDelay = (Math.random()*1.5)+'s';
+      rain.appendChild(d);
+    }
+  </script>
+</body>
+</html>
